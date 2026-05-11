@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile | ShoppingBuddy{% endblock %}
+
+{% block content %}
+<h1 class="h4 mb-3">Profile Settings</h1>
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h2 class="h6 mb-3">Account Information</h2>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ user_form.as_p }}
+                    {{ profile_form.as_p }}
+                    <button class="btn btn-dark" type="submit">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

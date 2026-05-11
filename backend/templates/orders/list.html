@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Orders | ShoppingBuddy{% endblock %}
+
+{% block content %}
+<h1 class="h4 mb-3">My Orders</h1>
+
+{% if orders %}
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Status</th>
+                    <th>Payment</th>
+                    <th>Total</th>
+                    <th>Date</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>{{ order.order_number }}</td>
+                        <td><span class="badge bg-secondary">{{ order.status|title }}</span></td>
+                        <td>{{ order.payment_status|title }}</td>
+                        <td>{{ currency_symbol }}{{ order.total }}</td>
+                        <td>{{ order.created|date:'M d, Y' }}</td>
+                        <td><a href="{% url 'orders:detail' order.order_number %}" class="btn btn-sm btn-outline-dark">Details</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p class="text-muted">You have no orders yet.</p>
+{% endif %}
+{% endblock %}

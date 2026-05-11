@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout | ShoppingBuddy{% endblock %}
+
+{% block content %}
+<h1 class="h4 mb-3">Checkout</h1>
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h2 class="h6 mb-3">Delivery & Payment</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button class="btn btn-dark" type="submit">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h2 class="h6 mb-3">Order Summary</h2>
+                <ul class="list-group list-group-flush mb-3">
+                    {% for item in cart_items %}
+                        <li class="list-group-item px-0 d-flex justify-content-between">
+                            <span>{{ item.product.name }} x {{ item.quantity }}</span>
+                            <strong>{{ currency_symbol }}{{ item.get_total_price }}</strong>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <div class="d-flex justify-content-between"><span>Subtotal</span><strong>{{ currency_symbol }}{{ subtotal }}</strong></div>
+                <div class="d-flex justify-content-between"><span>Shipping</span><strong>{{ currency_symbol }}{{ shipping }}</strong></div>
+                <div class="d-flex justify-content-between"><span>Tax</span><strong>{{ currency_symbol }}{{ tax }}</strong></div>
+                <hr>
+                <div class="d-flex justify-content-between"><span>Total</span><strong>{{ currency_symbol }}{{ total }}</strong></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

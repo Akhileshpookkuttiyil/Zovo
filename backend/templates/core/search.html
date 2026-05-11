@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Search | ShoppingBuddy{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Search Results</h1>
+    <span class="text-muted">{{ count }} product(s)</span>
+</div>
+
+{% if query %}
+    <p class="text-muted">Showing matches for <strong>"{{ query }}"</strong></p>
+{% endif %}
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+    {% for product in products %}
+        {% include 'partials/product_card.html' with product=product %}
+    {% empty %}
+        <div class="col"><p class="text-muted">No results found.</p></div>
+    {% endfor %}
+</div>
+{% endblock %}

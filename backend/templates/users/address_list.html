@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Addresses | ShoppingBuddy{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Saved Addresses</h1>
+    <a href="{% url 'users:address_add' %}" class="btn btn-dark btn-sm">Add Address</a>
+</div>
+
+{% if addresses %}
+    <div class="row g-3">
+        {% for address in addresses %}
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h2 class="h6 mb-1">{{ address.full_name }}</h2>
+                            {% if address.is_default %}<span class="badge bg-success">Default</span>{% endif %}
+                        </div>
+                        <p class="small text-muted mb-2">{{ address.address_type|title }} Address</p>
+                        <p class="mb-1">{{ address.line_1 }}</p>
+                        {% if address.line_2 %}<p class="mb-1">{{ address.line_2 }}</p>{% endif %}
+                        <p class="mb-1">{{ address.city }}, {{ address.state }} - {{ address.postal_code }}</p>
+                        <p class="mb-3">{{ address.country }} | {{ address.phone_number }}</p>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a class="btn btn-outline-dark btn-sm" href="{% url 'users:address_edit' address.id %}">Edit</a>
+                            {% if not address.is_default %}
+                                <a class="btn btn-outline-success btn-sm" href="{% url 'users:address_set_default' address.id %}">Set Default</a>
+                            {% endif %}
+                            <a class="btn btn-outline-danger btn-sm" href="{% url 'users:address_delete' address.id %}">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="text-muted">No addresses saved.</p>
+{% endif %}
+{% endblock %}

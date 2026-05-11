@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Products | ShoppingBuddy{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <aside class="col-lg-3">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h2 class="h6">Filter Products</h2>
+                <form method="get" class="vstack gap-2">
+                    {{ filter_form.q.label_tag }}
+                    {{ filter_form.q }}
+                    {{ filter_form.min_price.label_tag }}
+                    {{ filter_form.min_price }}
+                    {{ filter_form.max_price.label_tag }}
+                    {{ filter_form.max_price }}
+                    {{ filter_form.sort.label_tag }}
+                    {{ filter_form.sort }}
+                    <button class="btn btn-dark btn-sm mt-2" type="submit">Apply Filters</button>
+                </form>
+            </div>
+        </div>
+    </aside>
+
+    <section class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h4 mb-0">
+                {% if category %}{{ category.name }}{% else %}All Products{% endif %}
+            </h1>
+            <span class="text-muted">{{ page_obj.paginator.count }} items</span>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+            {% for product in page_obj %}
+                {% include 'partials/product_card.html' with product=product %}
+            {% empty %}
+                <div class="col"><p class="text-muted">No products available.</p></div>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+            <nav class="mt-4">
+                <ul class="pagination">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+                    {% endif %}
+                    <li class="page-item active"><span class="page-link">{{ page_obj.number }}</span></li>
+                    {% if page_obj.has_next %}
+                        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

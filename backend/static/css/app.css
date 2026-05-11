@@ -1,0 +1,84 @@
+:root {
+    --sb-bg: #f6f6f4;
+    --sb-surface: #ffffff;
+    --sb-primary: #111111;
+    --sb-accent: #f1b814;
+    --sb-muted: #6d6d6d;
+}
+
+* {
+    font-family: 'Manrope', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top right, #fff9e6, var(--sb-bg) 38%);
+    color: #1c1c1c;
+}
+
+.sb-navbar {
+    background: linear-gradient(90deg, #111111 0%, #202020 70%, #3c3c3c 100%);
+}
+
+.sb-navbar .nav-link,
+.sb-navbar .navbar-brand {
+    color: #f1f1f1;
+}
+
+.sb-navbar .nav-link:hover {
+    color: var(--sb-accent);
+}
+
+.sb-footer {
+    border-top: 1px solid #e9e9e9;
+    background: #fff;
+}
+
+.hero {
+    background: linear-gradient(120deg, #fff 0%, #fff7d7 100%);
+    border: 1px solid #f1e2a8;
+}
+
+.hero-icon {
+    font-size: clamp(4rem, 12vw, 9rem);
+    color: #e0b72f;
+}
+
+.product-card {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 .75rem 1.5rem rgba(0, 0, 0, .08) !important;
+}
+
+.product-img {
+    object-fit: cover;
+    height: 220px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: .5rem;
+    padding: .55rem .75rem;
+}
+
+label {
+    font-size: .85rem;
+    font-weight: 600;
+    margin-bottom: .35rem;
+}
+
+form p {
+    margin-bottom: .85rem;
+}
+
+@media (max-width: 991px) {
+    .sb-navbar .nav-link {
+        padding-top: .35rem;
+        padding-bottom: .35rem;
+    }
+}
